@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
+
 android {
     namespace = "com.sdk.glassessdksample"
     compileSdk = 35
@@ -32,6 +33,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
+
     kotlinOptions {
         jvmTarget = "1.8"
     }
@@ -39,7 +41,16 @@ android {
     buildFeatures {
         viewBinding = true
     }
+
+    sourceSets {
+        main {
+            java {
+                exclude 'com/sdk/glassessdksample/ui/wifi/**/*.java'
+            }
+        }
+    }
 }
+
 
 
 dependencies {
