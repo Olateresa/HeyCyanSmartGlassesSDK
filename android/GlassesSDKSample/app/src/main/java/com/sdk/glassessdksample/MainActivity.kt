@@ -445,6 +445,7 @@ class MainActivity : AppCompatActivity() {
                                         }
                                     }
                                 }
+                            
                             } else {
                                 Log.e("DataDownload", "Failed to create P2P group")
                                 CoroutineScope(Dispatchers.Main).launch {
@@ -452,17 +453,12 @@ class MainActivity : AppCompatActivity() {
                                 }
                             }
                         }
+                    }
 
+                    override fun onWifiP2pDisabled() {
+                        Log.e("DataDownload", "WiFi P2P disabled")
+                    }
 
-                            
-                        
-                       
-                                                }
-                        }
-
-                        override fun onWifiP2pDisabled() {
-                            Log.e("DataDownload", "WiFi P2P disabled")
-                        }
                         
                         override fun onPeersChanged(peers: Collection<WifiP2pDevice>) {
                             Log.i("DataDownload", "Found ${peers.size} P2P devices")
