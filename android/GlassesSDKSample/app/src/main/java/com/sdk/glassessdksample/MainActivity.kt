@@ -427,35 +427,36 @@ class MainActivity : AppCompatActivity() {
                         override fun onWifiP2pEnabled() {
                             Log.i("DataDownload", "WiFi P2P enabled, creating P2P group...")
                             // 创建P2P组（手机作为GO）
-                            wifiP2pManager.createGroup { success ->
-                                if (success) {
-                                    Log.i("DataDownload", "P2P group created successfully")
-                                    // 等待P2P连接完全建立
-                                    CoroutineScope(Dispatchers.IO).launch {
-                                        delay(2000) // 等待2秒让连接稳定
-                                        
-                                        // 测试连接是否可用
-                                        if (testConnection(deviceIp)) {
-                                            Log.i("DataDownload", "Connection test successful, starting downloads...")
-                                            
-                                            // 3. 下载媒体文件列表
-                                            downloadMediaList(deviceIp)
-                                        } else {
-                                            Log.e("DataDownload", "Connection test failed, cannot reach device")
-                                            withContext(Dispatchers.Main) {
-                                                showDownloadError("Cannot connect to glasses device. Please check P2P connection.")
-                                            }
+                            
+
+
+                        wifiP2pManager.createGroup { success ->
+                            if (success) {
+                                Log.i("DataDownload", "P2P group created successfully")
+                                CoroutineScope(Dispatchers.IO).launch {
+                                    delay(2000)
+                                    if (testConnection(deviceIp)) {
+                                        Log.i("DataDownload", "Connection test successful, starting downloads...")
+                                        downloadMediaList(deviceIp)
+                                    } else {
+                                        Log.e("DataDownload", "Connection test failed, cannot reach device")
+                                        CoroutineScope(Dispatchers.Main).launch {
+                                            showDownloadError("Cannot connect to glasses device. Please check P2P connection.")
                                         }
                                     }
-                                } else {
-                                    Log.e("DataDownload", "Failed to create P2P group")
-                                    withContext(Dispatchers.Main) {
-                                        showDownloadError("Failed to create P2P group")
-                                    }
+                                }
+                            } else {
+                                Log.e("DataDownload", "Failed to create P2P group")
+                                CoroutineScope(Dispatchers.Main).launch {
+                                    showDownloadError("Failed to create P2P group")
                                 }
                             }
                         }
+
+
+                            
                         
+                       
                         override fun onWifiP2pDisabled() {
                             Log.e("DataDownload", "WiFi P2P disabled")
                         }
@@ -609,23 +610,25 @@ class MainActivity : AppCompatActivity() {
             
             Log.i("DataDownload", "Total JPG files found: ${jpgFiles.size}")
             
+            
             if (jpgFiles.isNotEmpty()) {
                 // 开始下载所有JPG文件
                 downloadAllJpgFiles(jpgFiles)
             } else {
                 Log.w("DataDownload", "No JPG files found in media.config")
-                withContext(Dispatchers.Main) {
+                CoroutineScope(Dispatchers.Main).launch {
                     showDownloadError("No JPG files found in media.config")
                 }
             }
-            
+
         } catch (e: Exception) {
             Log.e("DataDownload", "Error parsing media list: ${e.message}", e)
-            withContext(Dispatchers.Main) {
+            CoroutineScope(Dispatchers.Main).launch {
                 showDownloadError("Failed to parse media list: ${e.message}")
             }
         }
     }
+
     
     private fun downloadAllJpgFiles(jpgFiles: List<String>) {
         CoroutineScope(Dispatchers.IO).launch {
