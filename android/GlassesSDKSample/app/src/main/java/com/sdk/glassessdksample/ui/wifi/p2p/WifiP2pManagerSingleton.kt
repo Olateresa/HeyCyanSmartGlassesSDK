@@ -15,6 +15,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 class WifiP2pManagerSingleton private constructor(private val context: Context) {
     
     companion object {
+        private const val TAG = "WifiP2pManagerSingleton"
         @Volatile
         private var instance: WifiP2pManagerSingleton? = null
         
@@ -307,7 +308,5 @@ class WifiP2pManagerSingleton private constructor(private val context: Context) 
         fun retryAlsoFailed()
     }
     
-    companion object {
-        private const val TAG = "WifiP2pManagerSingleton"
-    }
+    
 } 
